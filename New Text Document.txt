@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <title>Շնորհավոր Նոր Տարի</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f5bb5 0, #050716 55%, #02030a 100%);
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+    }
+
+    .card {
+      position: absolute;
+      inset: 50%;
+      transform: translate(-50%, -50%);
+      width: min(900px, 100%);
+      padding: 32px 40px 40px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 24px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .glow-ring {
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background: conic-gradient(
+        from 180deg,
+        rgba(255, 255, 255, 0.15),
+        rgba(255, 215, 0, 0.5),
+        rgba(0, 255, 255, 0.4),
+        rgba(255, 105, 180, 0.5),
+        rgba(255, 255, 255, 0.15)
+      );
+      opacity: 0;
+      filter: blur(8px);
+      z-index: -1;
+      animation: glow 5s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { opacity: 0.1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.02); }
+    }
+
+    .title {
+      font-size: clamp(32px, 4vw, 40px);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(120deg, #ffeaa7, #ffffff, #74b9ff);
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: title-in 1.4s ease-out both;
+    }
+
+    @keyframes title-in {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.96);
+        letter-spacing: 0.4em;
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(0) scale(1.02);
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        letter-spacing: 0.08em;
+      }
+    }
+
+    .subtitle {
+      font-size: 18px;
+      text-align: center;
+      margin-bottom: 24px;
+      color: #dfe6e9;
+      opacity: 0;
+      animation: fade-up 1s ease-out 0.8s forwards;
+    }
+
+    .message {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #ecf0f1;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fade-up 1s ease-out 1.4s forwards;
+    }
+
+    .signature {
+      margin-top: 28px;
+      text-align: right;
+      font-size: 16px;
+      color: #ffeaa7;
+      opacity: 0;
+      animation: fade-up 1s ease-out 2s forwards;
+    }
+
+    .year-tag {
+      position: absolute;
+      top: 20px;
+      right: 26px;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      animation: fade-down
